@@ -45,6 +45,7 @@ export default function DayPanel({
         </div>
       </header>
 
+      <div className="part part-places">
       <h4>방문 장소</h4>
       {day.placeIds.length === 0 ? (
         <p className="empty">아직 담긴 장소가 없어요. 관광지 카드에서 담아보세요.</p>
@@ -66,6 +67,9 @@ export default function DayPanel({
         </ul>
       )}
 
+      </div>
+
+      <div className="part part-expenses">
       <h4>추가 경비</h4>
       <form className="expense-form" onSubmit={handleSubmit}>
         <input
@@ -95,6 +99,8 @@ export default function DayPanel({
           ))}
         </ul>
       )}
+
+      </div>
 
       <footer className="day-total">
         이날 예상 경비 <strong>{formatWon(dayTotal(day))}</strong>

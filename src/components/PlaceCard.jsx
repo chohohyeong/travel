@@ -4,7 +4,7 @@ import { formatWon } from '../utils/trip'
 export default function PlaceCard({ place, isAdded, onToggle }) {
   return (
     <article className={`place-card ${isAdded ? 'added' : ''}`}>
-      <div className="place-emoji" aria-hidden="true">{place.emoji}</div>
+      <div className="place-emoji icon-chip" aria-hidden="true">{place.emoji}</div>
       <div className="place-body">
         <span className="badge">{place.category}</span>
         <h3>{place.name}</h3>

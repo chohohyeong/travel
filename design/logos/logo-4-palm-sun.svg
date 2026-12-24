@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>로고 4 - 야자수와 해</title>
+  <rect width="200" height="200" rx="40" fill="#FFF9DB"/>
+  <circle cx="140" cy="62" r="26" fill="#FF6B6B"/>
+  <path d="M100 170 Q104 110 98 74" stroke="#6b7280" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M98 74 Q64 52 40 70 Q66 66 98 74 Z" fill="#6b7280"/>
+  <path d="M98 74 Q128 44 160 60 Q130 62 98 74 Z" fill="#6b7280"/>
+  <path d="M98 74 Q80 96 56 96 Q78 84 98 74 Z" fill="#6b7280"/>
+  <path d="M98 74 Q118 100 146 100 Q122 88 98 74 Z" fill="#6b7280"/>
+  <path d="M30 170 L170 170" stroke="#FF6B6B" stroke-width="6" stroke-linecap="round"/>
+</svg>

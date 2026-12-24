@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>로고 3 - 접힌 지도</title>
+  <rect width="200" height="200" rx="40" fill="#6b7280"/>
+  <path d="M30 60 L70 48 L110 60 L150 48 L150 140 L110 152 L70 140 L30 152 Z" fill="#FFFFFF"/>
+  <path d="M70 48 L70 140 M110 60 L110 152" stroke="#6b7280" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+  <path d="M90 92 C90 78 110 78 110 92 C110 106 100 116 100 116 C100 116 90 106 90 92 Z" fill="#FF6B6B"/>
+  <circle cx="100" cy="92" r="5" fill="#FFFFFF"/>
+</svg>

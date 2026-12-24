@@ -1,16 +1,28 @@
 :root {
-  --primary: #2563eb;
-  --primary-soft: #dbeafe;
+  --primary: #FF6B6B;
+  --primary-soft: #FFE3E3;
+  --secondary: #6b7280;
   --danger: #dc2626;
-  --text: #1f2937;
+  --text: #000000;
   --muted: #6b7280;
-  --bg: #f3f6fb;
+  --bg: #FFF9DB;
   --card: #ffffff;
   --border: #e5e7eb;
   --radius: 14px;
   font-family: 'Pretendard', 'Malgun Gothic', system-ui, sans-serif;
   color: var(--text);
   background: var(--bg);
+}
+
+/* 다크 모드: <html data-theme="dark"> 일 때 색 변수만 바꿉니다 */
+:root[data-theme="dark"] {
+  --primary-soft: #4a2a2a;
+  --card: #1f2937;
+  --bg: #111827;
+  --text: #f9fafb;
+  --muted: #9ca3af;
+  --border: #374151;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -33,7 +45,7 @@ button {
 button:disabled { opacity: 0.4; cursor: not-allowed; }
 
 button.primary { background: var(--primary); color: #fff; }
-button.ghost { background: #fff; border-color: var(--border); color: var(--text); }
+button.ghost { background: var(--card); border-color: var(--border); color: var(--text); }
 button.danger { color: var(--danger); }
 
 input {
@@ -41,7 +53,8 @@ input {
   border-radius: 8px;
   padding: 8px 10px;
   min-width: 0;
-  background: #fff;
+  background: var(--card);
+  color: var(--text);
 }
 
 .app {
@@ -58,13 +71,22 @@ input {
   gap: 16px;
   flex-wrap: wrap;
   padding: 20px;
-  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
   color: #fff;
   border-radius: var(--radius);
   margin-bottom: 16px;
 }
 .app-header h1 { font-size: 1.6rem; }
 .app-header p { opacity: 0.9; margin-top: 4px; font-size: 0.95rem; }
+.title-row { display: flex; align-items: center; gap: 12px; }
+.logo-mark { flex-shrink: 0; border-radius: 12px; }
+.menu-btn {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 1.2rem;
+  line-height: 1;
+  padding: 6px 10px;
+}
 .summary { text-align: right; }
 .summary span { font-size: 0.85rem; opacity: 0.9; }
 .summary strong { display: block; font-size: 1.4rem; }
@@ -113,6 +135,17 @@ input {
 .place-card:hover { transform: translateY(-2px); }
 .place-card.added { border-color: var(--primary); }
 .place-emoji { font-size: 2.2rem; }
+
+/* 이모지 아이콘 칩: 관광지 카드와 하단 메뉴에 같은 스타일 적용 */
+.icon-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--primary-soft);
+}
 .place-body { flex: 1; display: flex; flex-direction: column; gap: 6px; margin: 8px 0 12px; }
 .place-body h3 { font-size: 1.05rem; }
 .place-body p { color: var(--muted); font-size: 0.88rem; }
@@ -203,6 +236,107 @@ input {
 }
 .day-total strong { color: var(--primary); font-size: 1.05rem; }
 
+/* 여행 요약 화면 (모바일 전용 메뉴에서 보임) */
+.report {
+  display: none;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.report h2 { font-size: 1.2rem; margin-bottom: 8px; }
+.report-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+.report-total {
+  display: flex;
+  justify-content: space-between;
+  margin: 12px 0;
+  font-size: 1.05rem;
+}
+.report-total strong { color: var(--primary); }
+
+/* 지역별 추천 슬라이더 (ul 가로 스크롤 + scroll-snap) */
+.region-wrap { display: grid; gap: 12px; margin-bottom: 16px; }
+.region-title { font-size: 1rem; margin-bottom: 8px; }
+.slider {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 8px;
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  cursor: grab;
+  user-select: none;
+  -webkit-overflow-scrolling: touch;
+}
+.slider.dragging { cursor: grabbing; scroll-snap-type: none; }
+.slide {
+  flex: 0 0 72%;
+  max-width: 260px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--primary-soft), var(--card));
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.slide strong { font-size: 1rem; }
+.slide-emoji { font-size: 2.8rem; }
+.slide-cost { color: var(--primary); font-weight: 600; }
+@media (min-width: 900px) {
+  .slide { flex-basis: 240px; }
+}
+
+/* 설정 패널 (햄버거 메뉴) */
+.settings-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: flex-end;
+}
+.settings-panel {
+  width: min(320px, 85vw);
+  height: 100%;
+  background: var(--card);
+  color: var(--text);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: -4px 0 12px rgba(0, 0, 0, 0.2);
+}
+.settings-head { display: flex; justify-content: space-between; align-items: center; }
+.settings-head h2 { font-size: 1.2rem; }
+.settings-label { font-size: 0.95rem; color: var(--muted); margin-top: 8px; }
+.theme-options { display: grid; gap: 8px; }
+.theme-option {
+  text-align: left;
+  padding: 12px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.theme-option[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  font-weight: 700;
+}
+
+/* 하단 메뉴: 데스크톱에서는 숨김 */
+.bottom-nav { display: none; }
+
 /* 모바일 보정 */
 @media (max-width: 480px) {
   .app { padding: 10px; }
@@ -216,4 +350,52 @@ input {
   .place-body p { font-size: 0.8rem; }
   .expense-form { grid-template-columns: 1fr 1fr; }
   .expense-form button { grid-column: span 2; }
+}
+
+/* 반응형 화면 전환: 모바일(900px 미만)은 하단 메뉴로 한 화면씩 보기 */
+@media (max-width: 899px) {
+  .app { padding-bottom: 96px; }
+  .layout > section { display: none; }
+  .layout[data-tab="places"] > .places,
+  .layout[data-tab="schedule"] > .itinerary,
+  .layout[data-tab="expense"] > .itinerary,
+  .layout[data-tab="summary"] > .report { display: block; }
+  .layout[data-tab="schedule"] .part-expenses,
+  .layout[data-tab="expense"] .part-places { display: none; }
+
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  }
+  .bottom-nav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 2px 0;
+    background: none;
+    border: none;
+    color: var(--secondary);
+    font-size: 0.75rem;
+  }
+  .bottom-nav .nav-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 30px;
+    border-radius: 999px;
+    font-size: 1.2rem;
+  }
+  .bottom-nav button.active { color: var(--primary); font-weight: 700; }
+  .bottom-nav button.active .nav-icon { background: var(--primary-soft); }
 }

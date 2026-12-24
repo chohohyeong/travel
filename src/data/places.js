@@ -4,6 +4,7 @@ export const PLACES = [
   {
     id: 'gyeongbok',
     name: '경복궁',
+    region: '서울',
     category: '역사',
     emoji: '🏯',
     cost: 3000,
@@ -12,6 +13,7 @@ export const PLACES = [
   {
     id: 'namsan',
     name: '남산서울타워',
+    region: '서울',
     category: '전망',
     emoji: '🗼',
     cost: 16000,
@@ -20,6 +22,7 @@ export const PLACES = [
   {
     id: 'bukchon',
     name: '북촌한옥마을',
+    region: '서울',
     category: '문화',
     emoji: '🏘️',
     cost: 0,
@@ -28,6 +31,7 @@ export const PLACES = [
   {
     id: 'haeundae',
     name: '해운대 해수욕장',
+    region: '부산',
     category: '바다',
     emoji: '🏖️',
     cost: 0,
@@ -36,6 +40,7 @@ export const PLACES = [
   {
     id: 'seongsan',
     name: '성산일출봉',
+    region: '제주',
     category: '자연',
     emoji: '🌅',
     cost: 5000,
@@ -44,6 +49,7 @@ export const PLACES = [
   {
     id: 'jeonju',
     name: '전주 한옥마을',
+    region: '전북',
     category: '문화',
     emoji: '🍜',
     cost: 0,
@@ -52,6 +58,7 @@ export const PLACES = [
   {
     id: 'everland',
     name: '에버랜드',
+    region: '경기',
     category: '놀이',
     emoji: '🎢',
     cost: 62000,
@@ -60,6 +67,7 @@ export const PLACES = [
   {
     id: 'gamcheon',
     name: '감천문화마을',
+    region: '부산',
     category: '문화',
     emoji: '🎨',
     cost: 0,

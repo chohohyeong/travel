@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>여행 플래너 파비콘</title>
+  <rect width="200" height="200" rx="44" fill="#FF6B6B"/>
+  <path d="M28 62 L72 48 L112 62 L152 48 L152 142 L112 156 L72 142 L28 156 Z" fill="#FFFFFF"/>
+  <path d="M72 48 L72 142 M112 62 L112 156" stroke="#FF6B6B" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+  <path d="M92 90 C92 76 112 76 112 90 C112 104 102 116 102 116 C102 116 92 104 92 90 Z" fill="#6b7280"/>
+  <circle cx="102" cy="90" r="5" fill="#FFFFFF"/>
+</svg>

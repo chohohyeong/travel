@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>로고 1 - 비행기와 지도 핀</title>
+  <rect width="200" height="200" rx="40" fill="#FF6B6B"/>
+  <path d="M30 100 L110 92 L130 60 L142 64 L130 92 L168 98 L168 106 L130 112 L142 140 L130 144 L110 110 L30 106 Z" fill="#FFFFFF"/>
+  <circle cx="158" cy="44" r="12" fill="#FFF9DB"/>
+  <path d="M158 56 L150 42 A8 8 0 1 1 166 42 Z" fill="#FFF9DB" transform="translate(0,-4)"/>
+</svg>

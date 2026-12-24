@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>로고 2 - 나침반과 TRAVEL 글자</title>
+  <rect width="200" height="200" rx="40" fill="#FFF9DB"/>
+  <circle cx="100" cy="90" r="52" fill="#FFFFFF" stroke="#6b7280" stroke-width="6"/>
+  <polygon points="100,50 112,90 100,130 88,90" fill="#FF6B6B"/>
+  <polygon points="100,90 112,90 100,130 88,90" fill="#6b7280" opacity="0.6"/>
+  <circle cx="100" cy="90" r="5" fill="#000000"/>
+  <text x="100" y="166" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="4" fill="#000000">TRAVEL</text>
+</svg>

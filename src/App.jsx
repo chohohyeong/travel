@@ -3,6 +3,12 @@ import { useLocalStorage } from './hooks/useLocalStorage'
 import { PLACES } from './data/places'
 import PlaceCard from './components/PlaceCard'
 import DayPanel from './components/DayPanel'
+import BottomNav from './components/BottomNav'
+import SummaryPanel from './components/SummaryPanel'
+import RegionCarousel from './components/RegionCarousel'
+import SettingsMenu from './components/SettingsMenu'
+import Logo from './components/Logo'
+import { useTheme } from './hooks/useTheme'
 import { createDay, createId, dayTotal, formatWon } from './utils/trip'
 
 const STORAGE_KEY = 'travel-planner-days'
@@ -11,6 +17,11 @@ export default function App() {
   // 날짜별 일정 전체가 LocalStorage 에 저장됩니다.
   const [days, setDays] = useLocalStorage(STORAGE_KEY, [createDay()])
   const [activeDayId, setActiveDayId] = useState(days[0]?.id)
+  // 모바일 하단 메뉴에서 고른 화면 (places / schedule / expense / summary)
+  const [tab, setTab] = useState('places')
+  // 햄버거 메뉴(설정 패널) 열림 여부와 화면 모드(light / dark / auto)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [themeMode, setThemeMode] = useTheme()
 
   const activeDay = days.find((d) => d.id === activeDayId) ?? days[0]
   const activeIndex = days.findIndex((d) => d.id === activeDay.id)
@@ -70,7 +81,11 @@ export default function App() {
     <div className="app">
       <header className="app-header">
         <div>
-          <h1>✈️ 여행 플래너</h1>
+          <div className="title-row">
+            <Logo size={40} />
+            <h1>여행 플래너</h1>
+            <button className="menu-btn" onClick={() => setMenuOpen(true)} aria-label="설정 메뉴 열기">☰</button>
+          </div>
           <p>관광지를 골라 날짜별 일정과 경비를 짜보세요.</p>
         </div>
         <div className="summary">
@@ -79,12 +94,13 @@ export default function App() {
         </div>
       </header>
 
-      <main className="layout">
+      <main className="layout" data-tab={tab}>
         <section className="places">
           <div className="section-head">
             <h2>관광지</h2>
             <p>담을 날짜: <strong>{activeIndex + 1}일차</strong></p>
           </div>
+          <RegionCarousel places={PLACES} />
           <div className="card-grid">
             {PLACES.map((place) => (
               <PlaceCard
@@ -121,7 +137,18 @@ export default function App() {
             />
           ))}
         </section>
+
+        <SummaryPanel days={days} grandTotal={grandTotal} onReset={resetAll} />
       </main>
+
+      <BottomNav tab={tab} onChange={setTab} />
+
+      <SettingsMenu
+        open={menuOpen}
+        mode={themeMode}
+        onChange={setThemeMode}
+        onClose={() => setMenuOpen(false)}
+      />
     </div>
   )
 }
