@@ -1,0 +1,68 @@
+// 관광지 목록입니다. 여기를 수정하면 카드 목록이 바뀝니다.
+// cost: 예상 입장료/비용(원)
+export const PLACES = [
+  {
+    id: 'gyeongbok',
+    name: '경복궁',
+    category: '역사',
+    emoji: '🏯',
+    cost: 3000,
+    description: '조선의 대표 궁궐을 천천히 산책해요.',
+  },
+  {
+    id: 'namsan',
+    name: '남산서울타워',
+    category: '전망',
+    emoji: '🗼',
+    cost: 16000,
+    description: '서울 시내의 야경을 한눈에 볼 수 있어요.',
+  },
+  {
+    id: 'bukchon',
+    name: '북촌한옥마을',
+    category: '문화',
+    emoji: '🏘️',
+    cost: 0,
+    description: '한옥이 모인 골목길을 걸어보세요.',
+  },
+  {
+    id: 'haeundae',
+    name: '해운대 해수욕장',
+    category: '바다',
+    emoji: '🏖️',
+    cost: 0,
+    description: '넓은 백사장과 바다 풍경이 매력적이에요.',
+  },
+  {
+    id: 'seongsan',
+    name: '성산일출봉',
+    category: '자연',
+    emoji: '🌅',
+    cost: 5000,
+    description: '일출을 보기 좋은 화산 분화구예요.',
+  },
+  {
+    id: 'jeonju',
+    name: '전주 한옥마을',
+    category: '문화',
+    emoji: '🍜',
+    cost: 0,
+    description: '전통 가옥과 맛집이 가득한 마을이에요.',
+  },
+  {
+    id: 'everland',
+    name: '에버랜드',
+    category: '놀이',
+    emoji: '🎢',
+    cost: 62000,
+    description: '놀이기구와 공연을 하루 종일 즐길 수 있어요.',
+  },
+  {
+    id: 'gamcheon',
+    name: '감천문화마을',
+    category: '문화',
+    emoji: '🎨',
+    cost: 0,
+    description: '계단식 주택 위에 그려진 벽화가 유명해요.',
+  },
+]
